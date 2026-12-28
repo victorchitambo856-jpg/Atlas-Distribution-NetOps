@@ -22,7 +22,7 @@ Sans l’en-tête `X-Auth-Token`, la même requête renvoie `401 Unauthorized`.
 
 La requête `POST /dna/system/api/v1/auth/token` utilise Basic Auth sur HTTPS. Le contrôleur vérifie les identifiants et émet un jeton. On utilise POST car on demande l’émission d’un jeton. GET sert à lire une ressource.
 
-Pour consulter l’inventaire, Postman envoie le jeton dans l’en-tête `X-Auth-Token`. Si le jeton expire, je relance la requête d’authentification puis je réessaie la lecture avec le nouveau jeton.
+Pour consulter l’inventaire, Postman envoie le jeton dans l’en-tête `X-Auth-Token`. Si le jeton expire, la prochaine requête protégée renvoie `401 Unauthorized`. Je relance la requête d’authentification puis je réessaie la lecture avec le nouveau jeton.
 
 | Code | Signification |
 |---|---|
@@ -34,4 +34,6 @@ Pour consulter l’inventaire, Postman envoie le jeton dans l’en-tête `X-Auth
 
 ## Nombre et disponibilité des équipements
 
-Lors de la consultation de l’inventaire, le campus comptait quatre commutateurs : sw1, sw2, sw3 et sw4. Catalyst Center indiquait Reachable pour chacun (4 sur 4).
+Lors de la consultation de l’inventaire, le campus comptait quatre commutateurs : sw1, sw2, sw3 et sw4. Catalyst Center indiquait Reachable pour chacun (4 sur 4). Nombre de commutateurs injoignables : zéro.
+
+Dans le JSON de la requête 2 (« Lister les équipements »), la clé `response` contient la liste des équipements. Trois champs sont `hostname` (nom), `managementIpAddress` (adresse IP de gestion) et `reachabilityStatus` (état de joignabilité).
