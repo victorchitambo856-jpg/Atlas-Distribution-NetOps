@@ -31,3 +31,7 @@ Pour consulter l’inventaire, Postman envoie le jeton dans l’en-tête `X-Auth
 | 204 No Content | La requête a réussi et la réponse ne contient pas de corps. |
 | 401 Unauthorized | L’authentification est absente ou invalide. |
 | 404 Not Found | Le serveur ne trouve pas la ressource demandée. |
+
+## Nombre et disponibilité des équipements
+
+Lors de la consultation de l’inventaire, le campus comptait quatre commutateurs : sw1, sw2, sw3 et sw4. Catalyst Center indiquait Reachable pour chacun (4 sur 4).
