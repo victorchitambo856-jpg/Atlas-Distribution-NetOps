@@ -60,3 +60,10 @@ Le rapport en direct a donné 100/100, quatre commutateurs joignables, zéro cli
 2. PUT cible une interface par son nom et crée ou remplace sa configuration. PATCH modifie les champs indiqués. POST permet de demander la création sous la ressource parente ; répéter la même création peut échouer si l’interface existe déjà.
 3. Les deux lectures décrivent la même Loopback166 : description « Projet Atlas - etudiant E66 », interface activée, adresse 10.100.66.1/32. RESTCONF a renvoyé du JSON, NETCONF du XML. Les deux utilisent le modèle YANG ietf-interfaces pour l’interface et ietf-ip pour sa configuration IP.
 4. En SSH sur cat8000v, la commande `show running-config interface Loopback166` affiche le bloc `interface Loopback166`, la description `Projet Atlas - etudiant E66` et la ligne `ip address 10.100.66.1 255.255.255.255`. La configuration active confirme les lectures RESTCONF et NETCONF.
+
+## Niveau 4 — Datacenter SDN avec ACI
+
+1. Le second déploiement du même modèle a renvoyé HTTP 200. La relecture du tenant Atlas-E66 a retrouvé les cinq mêmes objets aux mêmes emplacements. Ce déploiement est idempotent : on peut le relancer sans créer de doublons.
+2. L’EPG db fournit le contrat web-vers-db et l’EPG web le consomme. Le filtre postgresql autorise TCP à destination du port 5432. Une connexion HTTP de web vers db sur le port 80 ne correspond pas au filtre et, avec cette seule politique, elle est bloquée.
+3. Dans le tenant Atlas-E66, APIC affiche bd-boutique avec un sous-réseau. La vue Networking relie bd-boutique à vrf-prod. Cela correspond aux objets fvBD et fvCtx du JSON : la relation fvRsCtx du bridge domain désigne vrf-prod.
+4. Au niveau 3, le script configure directement une interface sur un routeur. Au niveau 4, le JSON exprime une intention : les serveurs web peuvent joindre la base en TCP sur le port 5432. APIC traduit cette politique en configuration pour les équipements de la fabric.
