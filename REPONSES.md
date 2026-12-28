@@ -44,3 +44,11 @@ Dans le JSON de la requête 2 (« Lister les équipements »), la clé `response
 2. **Que fait `raise_for_status()` ?** Cette méthode déclenche une exception HTTP si le serveur renvoie une erreur 4xx ou 5xx. Lors de mon essai avec un mot de passe incorrect, le serveur a renvoyé 401. Le script a alors affiché « identifiants refusés ».
 3. **Pourquoi utiliser `.env` ?** Ce fichier conserve les identifiants en dehors du code et permet de les changer sans modifier le script. Il est exclu du dépôt par `.gitignore`.
 4. **Quel risque présente `verify=False` ?** La connexion utilise toujours HTTPS, mais le script ne vérifie plus le certificat du serveur. Un tiers pourrait se faire passer pour le contrôleur et récupérer les identifiants ou le jeton. En production, il faut vérifier le certificat à l’aide d’une autorité de confiance.
+
+## Niveau 2 — Supervision du campus
+
+1. Les trois ressources ont une clé `response`, mais son contenu varie. Pour le réseau, on lit le score global et les compteurs de la mesure. Pour les incidents, chaque entrée décrit un incident et sa priorité. La santé des clients demande le plus de parcours : il faut lire `scoreDetail` puis `scoreCategory.value` pour associer chaque effectif et chaque score au bon type de client.
+2. En direct, un rapport utilise cinq requêtes : un POST pour le jeton et quatre GET (inventaire, réseau, clients, incidents). Pour une exécution toutes les cinq minutes, on peut réutiliser un jeton valide, le renouveler à expiration et paralléliser les quatre lectures indépendantes.
+3. Avec SNMP, un superviseur peut interroger des compteurs par équipement et recevoir des notifications. Catalyst Center fournit déjà une vue consolidée du campus, avec des scores de santé, les catégories de clients et les incidents priorisés accessibles par API.
+
+Le rapport en direct a donné 100/100, quatre commutateurs joignables, zéro client et aucun incident ouvert. Avec la règle stricte « score inférieur au seuil », 100 ne déclenche pas une alerte au seuil de 100. Le second rapport utilise donc les données enregistrées du kit (75/100) avec le seuil de test fixé à 100. Le seuil normal du script reste 80.
