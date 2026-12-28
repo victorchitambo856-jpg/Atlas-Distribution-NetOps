@@ -37,3 +37,10 @@ Pour consulter l’inventaire, Postman envoie le jeton dans l’en-tête `X-Auth
 Lors de la consultation de l’inventaire, le campus comptait quatre commutateurs : sw1, sw2, sw3 et sw4. Catalyst Center indiquait Reachable pour chacun (4 sur 4). Nombre de commutateurs injoignables : zéro.
 
 Dans le JSON de la requête 2 (« Lister les équipements »), la clé `response` contient la liste des équipements. Trois champs sont `hostname` (nom), `managementIpAddress` (adresse IP de gestion) et `reachabilityStatus` (état de joignabilité).
+
+## Niveau 1 — Inventaire du campus
+
+1. **À quoi sert le délai maximal ?** Le script utilise `timeout=15` pour limiter l’attente lors de la connexion ou de la lecture. Sans délai, une requête peut rester bloquée indéfiniment si le serveur cesse de répondre.
+2. **Que fait `raise_for_status()` ?** Cette méthode déclenche une exception HTTP si le serveur renvoie une erreur 4xx ou 5xx. Lors de mon essai avec un mot de passe incorrect, le serveur a renvoyé 401. Le script a alors affiché « identifiants refusés ».
+3. **Pourquoi utiliser `.env` ?** Ce fichier conserve les identifiants en dehors du code et permet de les changer sans modifier le script. Il est exclu du dépôt par `.gitignore`.
+4. **Quel risque présente `verify=False` ?** La connexion utilise toujours HTTPS, mais le script ne vérifie plus le certificat du serveur. Un tiers pourrait se faire passer pour le contrôleur et récupérer les identifiants ou le jeton. En production, il faut vérifier le certificat à l’aide d’une autorité de confiance.
