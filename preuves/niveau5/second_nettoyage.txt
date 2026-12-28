@@ -1,0 +1,4 @@
+Loopback166 : déjà absente (HTTP 404, inventaire vérifié)
+Connexion APIC : HTTP 200
+Liste des tenants : HTTP 200
+Atlas-E66 : déjà absent
