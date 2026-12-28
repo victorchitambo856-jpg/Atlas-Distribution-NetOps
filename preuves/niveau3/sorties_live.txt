@@ -1,0 +1,7 @@
+routeur.py creer (premier PUT) : HTTP 201
+routeur.py creer (second PUT) : HTTP 204
+routeur.py verifier
+Vérifié : Loopback166 10.100.66.1/32 · Projet Atlas - etudiant E66
+routeur.py supprimer
+Loopback166 : DELETE HTTP 204
+routeur.py lire : après suppression, Loopback166 est absente de la table des interfaces de cat8000v.

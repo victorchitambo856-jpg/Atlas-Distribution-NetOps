@@ -52,3 +52,11 @@ Dans le JSON de la requête 2 (« Lister les équipements »), la clé `response
 3. Avec SNMP, un superviseur peut interroger des compteurs par équipement et recevoir des notifications. Catalyst Center fournit déjà une vue consolidée du campus, avec des scores de santé, les catégories de clients et les incidents priorisés accessibles par API.
 
 Le rapport en direct a donné 100/100, quatre commutateurs joignables, zéro client et aucun incident ouvert. Avec la règle stricte « score inférieur au seuil », 100 ne déclenche pas une alerte au seuil de 100. Le second rapport utilise donc les données enregistrées du kit (75/100) avec le seuil de test fixé à 100. Le seuil normal du script reste 80.
+
+## Niveau 3 — Configuration du routeur IOS XE
+
+1. Le premier PUT a renvoyé 201 Created : le routeur a créé Loopback166. Le second PUT, envoyé à la même URL avec le même corps, a renvoyé 204 No Content : la configuration a été acceptée sans corps de réponse. Une seule interface Loopback166 est configurée avec 10.100.66.1/32. Répéter cette opération produit le même état final : le PUT est idempotent.
+
+2. PUT cible une interface par son nom et crée ou remplace sa configuration. PATCH modifie les champs indiqués. POST permet de demander la création sous la ressource parente ; répéter la même création peut échouer si l’interface existe déjà.
+3. Les deux lectures décrivent la même Loopback166 : description « Projet Atlas - etudiant E66 », interface activée, adresse 10.100.66.1/32. RESTCONF a renvoyé du JSON, NETCONF du XML. Les deux utilisent le modèle YANG ietf-interfaces pour l’interface et ietf-ip pour sa configuration IP.
+4. En SSH sur cat8000v, la commande `show running-config interface Loopback166` affiche le bloc `interface Loopback166`, la description `Projet Atlas - etudiant E66` et la ligne `ip address 10.100.66.1 255.255.255.255`. La configuration active confirme les lectures RESTCONF et NETCONF.
